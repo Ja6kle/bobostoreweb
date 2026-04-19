@@ -1,0 +1,990 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BOBO STORE – Roblox Farming Service</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;600;700;900&family=Orbitron:wght@700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#03020b;--accent:#c084fc;--gold:#fbbf24;--red:#f43f5e;
+  --blue:#22d3ee;--green:#4ade80;--violet:#7c3aed;--orange:#fb923c;
+  --card-bg:rgba(255,255,255,0.03);--border:rgba(192,132,252,0.14);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+::-webkit-scrollbar{width:5px}
+::-webkit-scrollbar-track{background:#03020b}
+::-webkit-scrollbar-thumb{background:linear-gradient(var(--violet),var(--accent));border-radius:99px}
+body{background:var(--bg);color:#ede9fe;font-family:'Kanit',sans-serif;min-height:100vh;overflow-x:hidden}
+body::before{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+  background-size:200px;opacity:.5}
+#bg-canvas{position:fixed;inset:0;z-index:0;pointer-events:none}
+#particles{position:fixed;inset:0;z-index:0;pointer-events:none}
+
+/* ══ WELCOME ══ */
+#welcome{position:fixed;inset:0;z-index:999;display:flex;flex-direction:column;align-items:center;justify-content:center;background:var(--bg);overflow:hidden;cursor:pointer}
+#welcome-canvas{position:absolute;inset:0;pointer-events:none}
+#welcome::before{content:'';position:absolute;inset:0;background-image:linear-gradient(rgba(124,58,237,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(124,58,237,.07) 1px,transparent 1px);background-size:52px 52px;animation:grid-move 20s linear infinite}
+@keyframes grid-move{to{background-position:52px 52px}}
+#welcome::after{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 70% 50% at 15% 15%,rgba(124,58,237,.35) 0%,transparent 60%),radial-gradient(ellipse 55% 60% at 85% 80%,rgba(6,182,212,.18) 0%,transparent 60%),radial-gradient(ellipse 50% 40% at 55% 50%,rgba(244,63,94,.08) 0%,transparent 60%);animation:aurora 9s ease-in-out infinite alternate}
+@keyframes aurora{0%{opacity:.7;transform:scale(1)}50%{opacity:1;transform:scale(1.04)}100%{opacity:.8;transform:scale(1)}}
+
+.welcome-inner{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;text-align:center;padding:1rem}
+.wl-ring-wrap{position:relative;width:140px;height:140px;margin-bottom:2rem}
+.wl-ring-wrap::before{content:'';position:absolute;inset:-20px;border-radius:50%;background:conic-gradient(from 0deg,var(--violet),var(--accent),var(--gold),var(--blue),var(--violet));animation:spin-conic 4s linear infinite;-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 3px),#fff calc(100% - 2px));mask:radial-gradient(farthest-side,transparent calc(100% - 3px),#fff calc(100% - 2px));filter:blur(2px)}
+@keyframes spin-conic{to{transform:rotate(360deg)}}
+.wl-ring-wrap::after{content:'';position:absolute;inset:-10px;border-radius:50%;border:1px solid rgba(192,132,252,.3);animation:spin-ring-rev 5s linear infinite;box-shadow:0 0 30px rgba(124,58,237,.4),inset 0 0 30px rgba(124,58,237,.1)}
+@keyframes spin-ring-rev{to{transform:rotate(-360deg)}}
+.wl-logo-img{width:100%;height:100%;border-radius:50%;object-fit:cover;border:2px solid rgba(192,132,252,.5);box-shadow:0 0 40px rgba(124,58,237,.7),0 0 80px rgba(124,58,237,.3);animation:logo-breathe 3s ease-in-out infinite}
+@keyframes logo-breathe{0%,100%{box-shadow:0 0 40px rgba(124,58,237,.7),0 0 80px rgba(124,58,237,.3)}50%{box-shadow:0 0 60px rgba(192,132,252,1),0 0 120px rgba(124,58,237,.5)}}
+.wl-title{font-family:'Orbitron',monospace;font-size:clamp(2.5rem,9vw,4.5rem);font-weight:900;line-height:1;letter-spacing:5px;margin-bottom:.4rem;animation:wl-up .9s .15s both}
+.wl-title .g{background:linear-gradient(135deg,var(--gold),#f97316);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;filter:drop-shadow(0 0 20px rgba(251,191,36,.5))}
+.wl-title .a{background:linear-gradient(135deg,var(--accent),var(--blue));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;filter:drop-shadow(0 0 20px rgba(192,132,252,.5))}
+.wl-sub{font-size:.78rem;font-weight:700;letter-spacing:6px;color:rgba(192,132,252,.6);text-transform:uppercase;margin-bottom:1.5rem;animation:wl-up .9s .28s both}
+.wl-divider{width:160px;height:1px;margin-bottom:1.5rem;background:linear-gradient(90deg,transparent,var(--accent),var(--gold),var(--blue),transparent);animation:wl-up .9s .38s both;position:relative}
+.wl-divider::after{content:'◆';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);color:var(--gold);font-size:.6rem;animation:spin-conic 3s linear infinite;background:var(--bg);padding:0 6px}
+.wl-tagline{font-size:1rem;font-weight:400;color:rgba(221,214,254,.7);margin-bottom:.4rem;animation:wl-up .9s .48s both}
+.wl-exp{font-size:.82rem;font-weight:600;color:rgba(251,191,36,.7);margin-bottom:2rem;animation:wl-up .9s .58s both}
+.wl-exp strong{color:var(--gold);text-shadow:0 0 10px rgba(251,191,36,.5)}
+.wl-badges{display:flex;gap:.6rem;flex-wrap:wrap;justify-content:center;margin-bottom:2.2rem;animation:wl-up .9s .65s both}
+.wl-badge{background:rgba(255,255,255,.04);border:1px solid rgba(192,132,252,.2);border-radius:100px;padding:.28rem .85rem;font-size:.7rem;font-weight:700;color:rgba(221,214,254,.6);letter-spacing:.5px;transition:all .2s}
+.wl-badge:hover{transform:translateY(-2px);border-color:rgba(192,132,252,.5);color:var(--accent)}
+.wl-badge.b-gold{color:var(--gold);border-color:rgba(251,191,36,.3);background:rgba(251,191,36,.06)}
+.wl-badge.b-green{color:var(--green);border-color:rgba(74,222,128,.3);background:rgba(74,222,128,.06)}
+.wl-badge.b-blue{color:var(--blue);border-color:rgba(34,211,238,.3);background:rgba(34,211,238,.06)}
+.wl-badge.b-orange{color:var(--orange);border-color:rgba(251,146,60,.3);background:rgba(251,146,60,.06)}
+.wl-enter-wrap{animation:wl-up .9s .78s both}
+.wl-enter{background:none;border:none;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:.5rem}
+.wl-enter-btn{display:inline-flex;align-items:center;gap:.8rem;background:linear-gradient(135deg,#5b21b6,#7c3aed,#9333ea);color:#fff;padding:.9rem 3rem;border-radius:16px;font-family:'Kanit',sans-serif;font-size:1.1rem;font-weight:700;letter-spacing:1px;box-shadow:0 0 40px rgba(124,58,237,.6),0 0 80px rgba(124,58,237,.2),inset 0 1px 0 rgba(255,255,255,.15);transition:all .3s;position:relative;overflow:hidden}
+.wl-enter-btn::before{content:'';position:absolute;top:0;left:-100%;width:100%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.12),transparent);transition:left .5s}
+.wl-enter:hover .wl-enter-btn::before{left:100%}
+.wl-enter:hover .wl-enter-btn{box-shadow:0 0 60px rgba(124,58,237,.9),0 0 120px rgba(124,58,237,.35),inset 0 1px 0 rgba(255,255,255,.2);transform:translateY(-3px) scale(1.04)}
+.wl-enter-hint{font-size:.68rem;color:rgba(192,132,252,.3);letter-spacing:3px;text-transform:uppercase;animation:pulse-hint 2s infinite}
+@keyframes pulse-hint{0%,100%{opacity:.3}50%{opacity:.65}}
+.wl-click-hint{position:absolute;bottom:2.5rem;left:50%;transform:translateX(-50%);font-size:.68rem;letter-spacing:2px;text-transform:uppercase;color:rgba(192,132,252,.2);animation:pulse-hint 3s infinite 1s;white-space:nowrap}
+@keyframes wl-up{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+#welcome.leaving{animation:wl-exit .7s cubic-bezier(.4,0,.2,1) forwards}
+@keyframes wl-exit{0%{opacity:1;transform:scale(1)}60%{opacity:1;transform:scale(1.05)}100%{opacity:0;transform:scale(.95);pointer-events:none}}
+
+/* ══ MAIN ══ */
+#main-page{opacity:0;transition:opacity .6s .4s}
+#main-page.visible{opacity:1}
+
+/* ══ FLOATING CONTACT BTN ══ */
+.float-contact{
+  position:fixed;bottom:2rem;right:2rem;z-index:150;
+  display:flex;flex-direction:column;gap:.55rem;align-items:flex-end;
+}
+.float-btn{
+  display:flex;align-items:center;gap:.6rem;
+  padding:.65rem 1.1rem;border-radius:50px;
+  font-family:'Kanit',sans-serif;font-size:.82rem;font-weight:700;
+  text-decoration:none;color:#fff;cursor:pointer;
+  transition:all .25s;position:relative;overflow:hidden;white-space:nowrap;
+  box-shadow:0 4px 20px rgba(0,0,0,.4);
+}
+.float-btn::before{content:'';position:absolute;inset:0;background:linear-gradient(to bottom,rgba(255,255,255,.1),transparent);pointer-events:none}
+.float-btn:hover{transform:translateX(-4px) scale(1.05)}
+.float-btn-fb{background:linear-gradient(135deg,#1d4ed8,#2563eb);box-shadow:0 4px 20px rgba(37,99,235,.45)}
+.float-btn-dc{background:linear-gradient(135deg,#4338ca,#5865F2);box-shadow:0 4px 20px rgba(88,101,242,.45)}
+.float-btn svg{flex-shrink:0}
+/* pulse dot */
+.float-online{
+  position:absolute;top:-3px;right:-3px;
+  width:11px;height:11px;background:#4ade80;border-radius:50%;
+  border:2px solid var(--bg);animation:online-pulse 2s ease-in-out infinite;
+}
+@keyframes online-pulse{0%,100%{box-shadow:0 0 0 0 rgba(74,222,128,.6)}50%{box-shadow:0 0 0 5px rgba(74,222,128,0)}}
+
+/* ══ HEADER ══ */
+header{position:sticky;top:0;z-index:100;height:68px;background:rgba(3,2,11,.65);backdrop-filter:blur(24px) saturate(1.8);border-bottom:1px solid rgba(192,132,252,.1);padding:0 2rem;display:flex;align-items:center;justify-content:space-between}
+header::after{content:'';position:absolute;bottom:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--violet),var(--accent),transparent);opacity:.5}
+.logo{display:inline-flex;align-items:center;gap:.9rem;text-decoration:none}
+.logo-img{width:40px;height:40px;border-radius:12px;object-fit:cover;border:1px solid rgba(192,132,252,.35);box-shadow:0 0 18px rgba(124,58,237,.5);transition:all .3s}
+.logo:hover .logo-img{box-shadow:0 0 32px rgba(192,132,252,.8);transform:rotate(5deg) scale(1.05)}
+.logo-text{font-family:'Orbitron',monospace;font-size:1.1rem;font-weight:900;color:var(--gold);letter-spacing:2px;text-shadow:0 0 20px rgba(251,191,36,.5)}
+.logo-text span{color:var(--accent)}
+nav{display:flex;gap:1.4rem;align-items:center}
+nav a{color:rgba(221,214,254,.6);text-decoration:none;font-size:.88rem;font-weight:600;letter-spacing:.5px;position:relative;padding-bottom:2px;transition:color .2s}
+nav a::after{content:'';position:absolute;bottom:-2px;left:0;right:0;height:1px;background:linear-gradient(90deg,var(--violet),var(--accent));transform:scaleX(0);transform-origin:left;transition:transform .3s ease}
+nav a:hover{color:var(--accent)}
+nav a:hover::after{transform:scaleX(1)}
+.contact-btn{background:linear-gradient(135deg,#5b21b6,#9333ea) !important;color:#fff !important;padding:.45rem 1.2rem;border-radius:10px;font-weight:700 !important;box-shadow:0 0 20px rgba(124,58,237,.5);transition:all .25s !important}
+.contact-btn::after{display:none !important}
+.contact-btn:hover{box-shadow:0 0 36px rgba(124,58,237,.9) !important;transform:translateY(-1px) !important}
+
+/* ══ HERO ══ */
+.hero{position:relative;z-index:1;text-align:center;padding:6rem 1rem 4rem;overflow:hidden}
+.hero::before{content:'';position:absolute;left:0;right:0;top:0;height:2px;background:linear-gradient(90deg,transparent,var(--violet),var(--accent),var(--gold),var(--blue),transparent);animation:scan 5s ease-in-out infinite;filter:blur(1px)}
+@keyframes scan{0%{top:0;opacity:0}15%{opacity:1}85%{opacity:1}100%{top:100%;opacity:0}}
+.hero::after{content:'';position:absolute;top:2rem;left:50%;transform:translateX(-50%);width:600px;height:1px;background:linear-gradient(90deg,transparent,rgba(124,58,237,.3),transparent)}
+.hero-badge{display:inline-flex;align-items:center;gap:.6rem;background:rgba(124,58,237,.12);border:1px solid rgba(192,132,252,.4);color:var(--accent);font-size:.72rem;font-weight:700;letter-spacing:3px;padding:.42rem 1.2rem;border-radius:100px;margin-bottom:2rem;animation:badge-pulse 2.5s ease-in-out infinite,fade-up .8s .15s both;box-shadow:0 0 20px rgba(124,58,237,.15)}
+@keyframes badge-pulse{0%,100%{box-shadow:0 0 12px rgba(192,132,252,.2)}50%{box-shadow:0 0 28px rgba(192,132,252,.6)}}
+.hero-badge::before{content:'✦';animation:spin-star 3s linear infinite;display:inline-block;color:var(--gold)}
+.hero-badge::after{content:'✦';animation:spin-star 3s linear infinite reverse;display:inline-block;color:var(--blue)}
+@keyframes spin-star{to{transform:rotate(360deg)}}
+.hero h1{font-family:'Orbitron',monospace;font-size:clamp(2.6rem,7vw,5.5rem);font-weight:900;line-height:1.05;color:#fff;text-shadow:0 0 80px rgba(192,132,252,.3);margin-bottom:.6rem;animation:fade-up .8s .25s both}
+.hero h1 .highlight{background:linear-gradient(100deg,var(--gold) 0%,#f97316 30%,var(--accent) 60%,var(--blue) 100%);background-size:300% auto;-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;animation:gradient-flow 4s linear infinite;filter:drop-shadow(0 0 30px rgba(251,191,36,.3))}
+@keyframes gradient-flow{to{background-position:300% center}}
+.hero-sub{font-size:1.05rem;color:rgba(221,214,254,.6);margin-bottom:1.6rem;font-weight:300;letter-spacing:.5px;animation:fade-up .8s .35s both}
+.exp-badge{display:inline-flex;align-items:center;gap:.6rem;background:linear-gradient(135deg,rgba(251,191,36,.1),rgba(249,115,22,.06));border:1px solid rgba(251,191,36,.3);border-radius:100px;padding:.5rem 1.4rem;margin-bottom:3rem;animation:fade-up .8s .42s both;box-shadow:0 0 20px rgba(251,191,36,.1)}
+.exp-badge-icon{font-size:1.1rem}
+.exp-badge-text{font-size:.82rem;font-weight:700;color:var(--gold);letter-spacing:.3px}
+.exp-badge-text span{color:#fff;font-weight:900}
+.hero-stats{display:flex;justify-content:center;flex-wrap:wrap;max-width:680px;margin:0 auto 3.5rem;border:1px solid rgba(192,132,252,.12);border-radius:18px;overflow:hidden;background:rgba(255,255,255,.02);backdrop-filter:blur(12px);animation:fade-up .8s .48s both;box-shadow:0 0 40px rgba(124,58,237,.08),inset 0 1px 0 rgba(255,255,255,.04)}
+.stat{text-align:center;padding:1.2rem 1.6rem;border-right:1px solid rgba(192,132,252,.1);flex:1;min-width:100px;position:relative}
+.stat:last-child{border-right:none}
+.stat-num{font-family:'Orbitron',monospace;font-size:1.45rem;font-weight:900;background:linear-gradient(135deg,var(--gold),#f97316);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;display:block;filter:drop-shadow(0 0 8px rgba(251,191,36,.4))}
+.stat-label{font-size:.65rem;color:rgba(192,132,252,.5);letter-spacing:1.5px;text-transform:uppercase;font-weight:700}
+.scroll-cue{position:absolute;bottom:1.5rem;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:3px;opacity:.35;animation:bounce-cue 2s ease-in-out infinite}
+.scroll-cue span{display:block;width:1px;height:32px;background:linear-gradient(to bottom,var(--accent),transparent)}
+@keyframes bounce-cue{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(7px)}}
+
+/* ══ TRUST BADGES ══ */
+.trust-row{
+  position:relative;z-index:1;
+  display:flex;justify-content:center;flex-wrap:wrap;gap:1rem;
+  padding:0 1.5rem 3rem;max-width:900px;margin:0 auto;
+  animation:fade-up .8s .52s both;
+}
+.trust-badge{
+  display:flex;align-items:center;gap:.55rem;
+  background:rgba(255,255,255,.025);
+  border:1px solid rgba(192,132,252,.1);
+  border-radius:12px;padding:.7rem 1.2rem;
+  font-size:.8rem;font-weight:600;
+  color:rgba(221,214,254,.65);
+  transition:all .25s;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.04);
+}
+.trust-badge:hover{border-color:rgba(192,132,252,.3);color:var(--accent);transform:translateY(-2px)}
+.trust-badge-icon{font-size:1.2rem}
+
+/* ══ GAME SWITCHER ══ */
+.game-switcher{position:relative;z-index:2;display:flex;justify-content:center;padding:0 1rem 2.5rem;animation:fade-up .8s .52s both}
+.game-tabs{display:flex;background:rgba(255,255,255,.03);border:1px solid rgba(192,132,252,.12);border-radius:18px;padding:5px;gap:4px;box-shadow:0 0 30px rgba(124,58,237,.1),inset 0 1px 0 rgba(255,255,255,.04)}
+.game-tab{display:flex;align-items:center;gap:.7rem;padding:.7rem 1.8rem;border-radius:14px;border:none;font-family:'Kanit',sans-serif;font-size:.92rem;font-weight:700;cursor:pointer;transition:all .3s;background:transparent;color:rgba(221,214,254,.38);letter-spacing:.3px}
+.game-tab img{width:28px;height:28px;border-radius:9px;object-fit:cover;opacity:.4;transition:all .3s;border:1px solid transparent}
+.game-tab:hover{color:rgba(221,214,254,.75)}
+.game-tab:hover img{opacity:.7}
+.game-tab.active-av{background:linear-gradient(135deg,rgba(124,58,237,.28),rgba(192,132,252,.14));color:var(--accent);box-shadow:0 0 24px rgba(124,58,237,.25),inset 0 0 16px rgba(124,58,237,.06),inset 0 1px 0 rgba(255,255,255,.08);border:1px solid rgba(192,132,252,.3)}
+.game-tab.active-av img{opacity:1;box-shadow:0 0 12px rgba(124,58,237,.6);border-color:rgba(192,132,252,.4)}
+.game-tab.active-rx{background:linear-gradient(135deg,rgba(251,146,60,.25),rgba(249,115,22,.12));color:var(--orange);box-shadow:0 0 24px rgba(251,146,60,.22),inset 0 0 16px rgba(251,146,60,.06),inset 0 1px 0 rgba(255,255,255,.08);border:1px solid rgba(251,146,60,.32)}
+.game-tab.active-rx img{opacity:1;box-shadow:0 0 12px rgba(251,146,60,.6);border-color:rgba(251,146,60,.4)}
+.game-tab-sep{width:1px;background:rgba(192,132,252,.1);align-self:stretch;margin:4px 0}
+
+/* ══ FILTER ══ */
+.filter-bar{position:relative;z-index:1;display:flex;justify-content:center;flex-wrap:wrap;gap:.5rem;padding:0 1rem 2.5rem}
+.filter-btn{background:rgba(255,255,255,.03);border:1px solid rgba(192,132,252,.12);color:rgba(221,214,254,.45);padding:.46rem 1.2rem;border-radius:100px;font-family:'Kanit',sans-serif;font-size:.82rem;font-weight:600;cursor:pointer;transition:all .22s;position:relative;overflow:hidden}
+.filter-btn::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(192,132,252,.1),rgba(34,211,238,.05));opacity:0;transition:opacity .2s}
+.filter-btn:hover::before,.filter-btn.active::before{opacity:1}
+.filter-btn:hover,.filter-btn.active{border-color:rgba(192,132,252,.45);color:var(--accent);box-shadow:0 0 16px rgba(124,58,237,.2);transform:translateY(-1px)}
+.filter-btn.active-rx-btn{border-color:rgba(251,146,60,.45) !important;color:var(--orange) !important;box-shadow:0 0 16px rgba(251,146,60,.2) !important}
+.filter-btn.active-rx-btn::before{background:linear-gradient(135deg,rgba(251,146,60,.12),rgba(251,191,36,.05)) !important;opacity:1 !important}
+
+/* ══ NOTICE ══ */
+.notice-banner{position:relative;z-index:1;max-width:1200px;margin:0 auto 2.5rem;padding:0 1.5rem}
+.notice-inner{background:linear-gradient(135deg,rgba(251,191,36,.06),rgba(249,115,22,.03));border:1px solid rgba(251,191,36,.2);border-radius:14px;padding:.9rem 1.4rem;display:flex;align-items:center;gap:1rem;font-size:.85rem;color:rgba(251,191,36,.8);position:relative;overflow:hidden;box-shadow:0 0 20px rgba(251,191,36,.05),inset 0 1px 0 rgba(251,191,36,.08)}
+.notice-inner::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(251,191,36,.5),rgba(249,115,22,.4),transparent)}
+.notice-inner.rx{background:linear-gradient(135deg,rgba(251,146,60,.08),rgba(249,115,22,.04));border-color:rgba(251,146,60,.25);color:rgba(251,146,60,.85)}
+.notice-inner.rx::before{background:linear-gradient(90deg,transparent,rgba(251,146,60,.5),transparent)}
+.notice-icon{font-size:1.3rem;flex-shrink:0;animation:wiggle 3s ease-in-out infinite}
+@keyframes wiggle{0%,100%{transform:rotate(0)}25%{transform:rotate(-10deg)}75%{transform:rotate(10deg)}}
+
+.game-section{display:none}
+.game-section.active{display:block}
+
+/* ══ GRID ══ */
+.services-grid{position:relative;z-index:1;display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:1.8rem;padding:0 1.5rem 5rem;max-width:1220px;margin:0 auto}
+
+/* ══ CARD ══ */
+.card{background:rgba(255,255,255,.025);border:1px solid rgba(192,132,252,.1);border-radius:20px;overflow:hidden;transition:transform .35s cubic-bezier(.2,.8,.4,1),box-shadow .35s,border-color .35s;cursor:pointer;position:relative;animation:fade-up .7s both}
+.card:nth-child(1){animation-delay:.04s}.card:nth-child(2){animation-delay:.1s}.card:nth-child(3){animation-delay:.16s}
+.card:nth-child(4){animation-delay:.22s}.card:nth-child(5){animation-delay:.28s}.card:nth-child(6){animation-delay:.34s}
+.card:nth-child(7){animation-delay:.40s}.card:nth-child(8){animation-delay:.46s}.card:nth-child(9){animation-delay:.52s}.card:nth-child(10){animation-delay:.58s}
+.card::before{content:'';position:absolute;top:0;left:-120%;width:80%;height:100%;background:linear-gradient(115deg,transparent,rgba(255,255,255,.06),rgba(255,255,255,.02),transparent);transition:left .6s ease;z-index:3;pointer-events:none}
+.card:hover::before{left:130%}
+.card::after{content:'';position:absolute;top:0;right:0;width:80px;height:80px;background:radial-gradient(circle at top right,rgba(192,132,252,.18),transparent 70%);pointer-events:none}
+.card:hover{transform:translateY(-10px) scale(1.014);border-color:rgba(192,132,252,.45);box-shadow:0 24px 60px rgba(0,0,0,.55),0 0 0 1px rgba(192,132,252,.12),0 0 50px rgba(124,58,237,.18)}
+.rx-card::after{background:radial-gradient(circle at top right,rgba(251,146,60,.2),transparent 70%)}
+.rx-card:hover{border-color:rgba(251,146,60,.45);box-shadow:0 24px 60px rgba(0,0,0,.55),0 0 0 1px rgba(251,146,60,.12),0 0 50px rgba(251,146,60,.15)}
+.card-image-wrap{position:relative;overflow:hidden;aspect-ratio:1}
+.card-image{width:100%;height:100%;object-fit:cover;display:block;transition:transform .55s cubic-bezier(.2,.8,.4,1),filter .3s}
+.card:hover .card-image{transform:scale(1.08);filter:brightness(1.08) saturate(1.1)}
+.card-image-wrap::after{content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(3,2,11,.9) 0%,rgba(3,2,11,.3) 40%,transparent 70%);pointer-events:none}
+.card-ribbon{position:absolute;bottom:12px;right:12px;z-index:2;background:rgba(3,2,11,.8);backdrop-filter:blur(16px);border:1px solid rgba(192,132,252,.25);border-radius:12px;padding:.32rem .8rem;font-family:'Orbitron',monospace;font-size:1.05rem;font-weight:900;line-height:1;white-space:nowrap;display:flex;align-items:baseline;gap:2px;transition:transform .3s,box-shadow .3s;box-shadow:0 4px 20px rgba(0,0,0,.4)}
+.card:hover .card-ribbon{transform:scale(1.06);box-shadow:0 6px 28px rgba(0,0,0,.5)}
+.card-body{padding:1.1rem 1.3rem 1.3rem}
+.card-category{display:inline-flex;align-items:center;gap:.3rem;font-size:.65rem;font-weight:800;letter-spacing:1.8px;text-transform:uppercase;padding:.22rem .72rem;border-radius:100px;margin-bottom:.7rem}
+.cat-guarantee{background:rgba(244,63,94,.12);color:var(--red);border:1px solid rgba(244,63,94,.25)}
+.cat-farm{background:rgba(34,211,238,.08);color:var(--blue);border:1px solid rgba(34,211,238,.22)}
+.cat-dungeon{background:rgba(251,191,36,.08);color:var(--gold);border:1px solid rgba(251,191,36,.22)}
+.cat-quest{background:rgba(74,222,128,.08);color:var(--green);border:1px solid rgba(74,222,128,.22)}
+.cat-evolve{background:rgba(192,132,252,.1);color:var(--accent);border:1px solid rgba(192,132,252,.28)}
+.cat-rx-guarantee{background:rgba(251,146,60,.11);color:var(--orange);border:1px solid rgba(251,146,60,.26)}
+.cat-rx-farm{background:rgba(251,191,36,.08);color:var(--gold);border:1px solid rgba(251,191,36,.22)}
+.cat-rx-quest{background:rgba(74,222,128,.08);color:var(--green);border:1px solid rgba(74,222,128,.22)}
+.card-title{font-size:1.04rem;font-weight:700;color:#fff;margin-bottom:.3rem;line-height:1.35;text-shadow:0 1px 8px rgba(0,0,0,.5)}
+.card-desc{font-size:.79rem;color:rgba(196,181,253,.55);margin-bottom:.85rem;line-height:1.6;font-weight:300}
+.card-tags{display:flex;flex-wrap:wrap;gap:.3rem;margin-bottom:.8rem}
+.tag{font-size:.64rem;font-weight:700;padding:.12rem .55rem;border-radius:100px;background:rgba(255,255,255,.04);color:rgba(221,214,254,.5);border:1px solid rgba(255,255,255,.07);letter-spacing:.2px}
+.card-footer{display:flex;align-items:center;justify-content:flex-end}
+.order-btn{background:linear-gradient(135deg,#5b21b6,#9333ea);color:#fff;border:none;padding:.54rem 1.3rem;border-radius:12px;font-family:'Kanit',sans-serif;font-size:.84rem;font-weight:700;cursor:pointer;transition:all .22s;position:relative;overflow:hidden;box-shadow:0 0 0 1px rgba(192,132,252,.2)}
+.order-btn::after{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(255,255,255,.14),transparent);pointer-events:none}
+.order-btn:hover{box-shadow:0 0 28px rgba(124,58,237,.7),0 0 0 1px rgba(192,132,252,.4);transform:scale(1.06)}
+.rx-order-btn{background:linear-gradient(135deg,#9a3412,#ea580c);box-shadow:0 0 0 1px rgba(251,146,60,.2)}
+.rx-order-btn:hover{box-shadow:0 0 28px rgba(234,88,12,.7),0 0 0 1px rgba(251,146,60,.4)}
+.price-red{color:var(--red);text-shadow:0 0 14px rgba(244,63,94,.7)}
+.price-blue{color:var(--blue);text-shadow:0 0 14px rgba(34,211,238,.6)}
+.price-gold{color:var(--gold);text-shadow:0 0 14px rgba(251,191,36,.6)}
+.price-green{color:var(--green);text-shadow:0 0 14px rgba(74,222,128,.6)}
+.price-accent{color:var(--accent);text-shadow:0 0 14px rgba(192,132,252,.6)}
+.price-orange{color:var(--orange);text-shadow:0 0 14px rgba(251,146,60,.7)}
+.price-unit{font-family:'Kanit',sans-serif;font-size:.7rem;font-weight:700;opacity:.75;margin-left:2px}
+
+/* ══ TESTIMONIALS ══ */
+.testimonials{position:relative;z-index:1;max-width:1100px;margin:0 auto 5rem;padding:0 1.5rem}
+.testimonials-title{font-family:'Orbitron',monospace;font-size:1.4rem;font-weight:900;color:#fff;text-align:center;margin-bottom:.7rem;letter-spacing:1px;text-shadow:0 0 40px rgba(192,132,252,.3)}
+.testimonials-sub{text-align:center;font-size:.85rem;color:rgba(192,132,252,.4);margin-bottom:2.5rem;letter-spacing:.5px}
+.testimonials-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1.2rem}
+.review-card{
+  background:rgba(255,255,255,.025);
+  border:1px solid rgba(192,132,252,.1);
+  border-radius:16px;padding:1.4rem 1.5rem;
+  position:relative;overflow:hidden;
+  transition:all .3s;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.04);
+}
+.review-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,rgba(192,132,252,.4),transparent);opacity:0;transition:opacity .3s}
+.review-card:hover{border-color:rgba(192,132,252,.25);box-shadow:0 8px 30px rgba(124,58,237,.12),inset 0 1px 0 rgba(255,255,255,.06);transform:translateY(-3px)}
+.review-card:hover::before{opacity:1}
+.review-stars{color:var(--gold);font-size:1rem;margin-bottom:.7rem;letter-spacing:2px;filter:drop-shadow(0 0 4px rgba(251,191,36,.5))}
+.review-text{font-size:.84rem;color:rgba(221,214,254,.7);line-height:1.65;margin-bottom:1rem;font-weight:300;font-style:italic}
+.review-author{display:flex;align-items:center;gap:.7rem}
+.review-avatar{
+  width:36px;height:36px;border-radius:50%;
+  background:linear-gradient(135deg,var(--violet),var(--accent));
+  display:flex;align-items:center;justify-content:center;
+  font-size:.9rem;font-weight:900;color:#fff;flex-shrink:0;
+  box-shadow:0 0 10px rgba(124,58,237,.4);
+}
+.review-name{font-size:.82rem;font-weight:700;color:#fff}
+.review-game{font-size:.7rem;color:rgba(192,132,252,.5);margin-top:.1rem}
+/* quote mark */
+.review-quote{position:absolute;top:.8rem;right:1.2rem;font-size:3rem;color:rgba(192,132,252,.08);font-family:Georgia,serif;line-height:1}
+
+/* ══ HOW ══ */
+.how-section{position:relative;z-index:1;max-width:900px;margin:0 auto 6rem;padding:0 1.5rem}
+.section-title{font-family:'Orbitron',monospace;font-size:1.4rem;font-weight:900;color:#fff;text-align:center;margin-bottom:2.5rem;letter-spacing:1px;display:inline-block;width:100%;text-shadow:0 0 40px rgba(192,132,252,.3)}
+.section-title::after{content:'';display:block;width:80px;height:2px;background:linear-gradient(90deg,var(--violet),var(--accent),var(--blue));margin:.7rem auto 0;border-radius:99px;box-shadow:0 0 10px rgba(192,132,252,.5)}
+/* ── NO CONNECTING LINE ── */
+.how-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:0;position:relative}
+.how-step{background:rgba(255,255,255,.025);border:1px solid rgba(192,132,252,.1);border-radius:18px;padding:1.7rem 1rem 1.4rem;text-align:center;position:relative;z-index:1;margin:0 .5rem;transition:all .3s;box-shadow:inset 0 1px 0 rgba(255,255,255,.04)}
+.how-step:hover{border-color:rgba(192,132,252,.35);box-shadow:0 10px 40px rgba(124,58,237,.15),inset 0 1px 0 rgba(255,255,255,.06);transform:translateY(-4px)}
+.how-step-num{width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,var(--violet),var(--accent));display:flex;align-items:center;justify-content:center;font-family:'Orbitron',monospace;font-size:.85rem;font-weight:900;color:#fff;margin:0 auto 1rem;box-shadow:0 0 24px rgba(124,58,237,.5),0 0 0 3px rgba(124,58,237,.15)}
+.how-step-title{font-weight:700;color:#fff;margin-bottom:.3rem;font-size:.92rem}
+.how-step-desc{font-size:.77rem;color:rgba(192,132,252,.45);line-height:1.6;font-weight:300}
+
+/* ══ CONTACT ══ */
+.contact-section{position:relative;z-index:1;text-align:center;padding:0 1.5rem 7rem}
+.contact-section p{color:rgba(196,181,253,.5);margin-bottom:2rem;font-size:.9rem;font-weight:300}
+.contact-buttons{display:flex;justify-content:center;flex-wrap:wrap;gap:1rem}
+.contact-pill{display:inline-flex;align-items:center;gap:.7rem;padding:.95rem 2.4rem;border-radius:16px;font-weight:700;font-size:1rem;text-decoration:none;color:#fff;transition:all .25s;position:relative;overflow:hidden;cursor:pointer}
+.contact-pill::before{content:'';position:absolute;inset:0;background:linear-gradient(to bottom,rgba(255,255,255,.12),transparent);pointer-events:none}
+.contact-pill:hover{transform:translateY(-3px)}
+.contact-pill-fb{background:linear-gradient(135deg,#1d4ed8,#2563eb);box-shadow:0 0 28px rgba(37,99,235,.4)}
+.contact-pill-fb:hover{box-shadow:0 8px 40px rgba(37,99,235,.7)}
+.contact-pill-discord{background:linear-gradient(135deg,#4338ca,#5865F2);box-shadow:0 0 28px rgba(88,101,242,.4)}
+.contact-pill-discord:hover{box-shadow:0 8px 40px rgba(88,101,242,.7)}
+
+/* ══ MODAL ══ */
+.modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.85);backdrop-filter:blur(16px);z-index:200;align-items:center;justify-content:center;padding:1rem}
+.modal-overlay.open{display:flex}
+.modal{background:linear-gradient(160deg,#0e0a20,#090615);border:1px solid rgba(192,132,252,.2);border-radius:24px;max-width:520px;width:100%;overflow:hidden;box-shadow:0 40px 120px rgba(0,0,0,.9),0 0 0 1px rgba(192,132,252,.08),0 0 60px rgba(124,58,237,.1);animation:modal-in .3s cubic-bezier(.16,1,.3,1)}
+@keyframes modal-in{from{opacity:0;transform:scale(.9) translateY(24px)}to{opacity:1;transform:none}}
+.modal-img-wrap{position:relative;overflow:hidden}
+.modal img{width:100%;max-height:280px;object-fit:cover;display:block}
+.modal-img-wrap::after{content:'';position:absolute;bottom:0;left:0;right:0;height:80px;background:linear-gradient(to top,#0e0a20,transparent)}
+.modal-body{padding:1.6rem 2rem 2.2rem}
+.modal-title{font-size:1.35rem;font-weight:900;color:#fff;margin-bottom:.5rem;text-shadow:0 0 20px rgba(192,132,252,.2)}
+.modal-desc{font-size:.88rem;color:rgba(196,181,253,.6);margin-bottom:1.4rem;line-height:1.7;font-weight:300}
+.modal-price-row{display:flex;align-items:baseline;gap:.4rem;margin-bottom:1.7rem}
+.modal-price{font-family:'Orbitron',monospace;font-size:2.4rem;font-weight:900}
+.modal-actions{display:flex;gap:.75rem;flex-wrap:wrap}
+.btn-contact{flex:1;min-width:110px;border:none;padding:.72rem 1rem;border-radius:14px;font-family:'Kanit',sans-serif;font-size:.9rem;font-weight:700;cursor:pointer;transition:all .22s;text-decoration:none;text-align:center;display:flex;align-items:center;justify-content:center;gap:.4rem;color:#fff;position:relative;overflow:hidden}
+.btn-contact::before{content:'';position:absolute;inset:0;background:linear-gradient(to bottom,rgba(255,255,255,.1),transparent);pointer-events:none}
+.btn-contact:hover{transform:translateY(-2px)}
+.btn-fb{background:linear-gradient(135deg,#1d4ed8,#2563eb);box-shadow:0 0 14px rgba(37,99,235,.35)}
+.btn-fb:hover{box-shadow:0 4px 28px rgba(37,99,235,.65)}
+.btn-discord{background:linear-gradient(135deg,#4338ca,#5865F2);box-shadow:0 0 14px rgba(88,101,242,.35)}
+.btn-discord:hover{box-shadow:0 4px 28px rgba(88,101,242,.65)}
+.btn-close{flex:0 0 auto;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);color:rgba(221,214,254,.6);padding:.72rem 1.2rem;border-radius:14px;font-family:'Kanit',sans-serif;font-size:.9rem;font-weight:600;cursor:pointer;transition:background .2s}
+.btn-close:hover{background:rgba(255,255,255,.1)}
+
+/* ══ FOOTER ══ */
+footer{position:relative;z-index:1;text-align:center;padding:3rem 1rem;border-top:1px solid rgba(192,132,252,.08);color:rgba(167,139,250,.3);font-size:.8rem;font-weight:300}
+footer::before{content:'';position:absolute;top:0;left:10%;right:10%;height:1px;background:linear-gradient(90deg,transparent,rgba(124,58,237,.3),rgba(192,132,252,.3),transparent)}
+.footer-logo{font-family:'Orbitron',monospace;font-weight:900;margin-bottom:.5rem;font-size:1.1rem;background:linear-gradient(135deg,var(--gold),var(--accent));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;filter:drop-shadow(0 0 12px rgba(192,132,252,.3))}
+
+/* ══ PROMO BANNER ══ */
+.promo-banner{
+  position:relative;z-index:1;max-width:860px;margin:0 auto 5rem;padding:0 1.5rem;
+}
+.promo-inner{
+  background:linear-gradient(135deg,rgba(124,58,237,.18),rgba(192,132,252,.08),rgba(34,211,238,.06));
+  border:1px solid rgba(192,132,252,.25);border-radius:20px;
+  padding:1.8rem 2.2rem;display:flex;align-items:center;justify-content:space-between;
+  gap:1.5rem;flex-wrap:wrap;position:relative;overflow:hidden;
+  box-shadow:0 0 40px rgba(124,58,237,.12),inset 0 1px 0 rgba(255,255,255,.06);
+}
+.promo-inner::before{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(115deg,transparent 40%,rgba(192,132,252,.07) 60%,transparent 70%);
+  animation:promo-shimmer 4s ease-in-out infinite;
+}
+@keyframes promo-shimmer{0%,100%{opacity:0;transform:translateX(-100%)}50%{opacity:1}60%{opacity:1;transform:translateX(100%)}}
+.promo-inner::after{content:'✦';position:absolute;top:.8rem;right:1.2rem;font-size:2rem;color:rgba(192,132,252,.12);animation:spin-conic 8s linear infinite}
+.promo-left{display:flex;align-items:center;gap:1rem}
+.promo-emoji{font-size:2.5rem;filter:drop-shadow(0 0 10px rgba(251,191,36,.5));animation:logo-breathe 3s ease-in-out infinite}
+.promo-tag{font-size:.65rem;font-weight:800;letter-spacing:2px;color:var(--gold);text-transform:uppercase;background:rgba(251,191,36,.1);border:1px solid rgba(251,191,36,.25);border-radius:100px;padding:.2rem .6rem;margin-bottom:.3rem;display:inline-block}
+.promo-title{font-size:1.1rem;font-weight:900;color:#fff;line-height:1.3}
+.promo-title span{background:linear-gradient(100deg,var(--gold),var(--accent));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.promo-desc{font-size:.78rem;color:rgba(196,181,253,.55);margin-top:.2rem;font-weight:300}
+.promo-btn{
+  background:linear-gradient(135deg,#5b21b6,#9333ea);
+  color:#fff;border:none;padding:.7rem 1.6rem;border-radius:12px;
+  font-family:'Kanit',sans-serif;font-size:.88rem;font-weight:700;cursor:pointer;
+  white-space:nowrap;box-shadow:0 0 20px rgba(124,58,237,.45),inset 0 1px 0 rgba(255,255,255,.15);
+  text-decoration:none;display:inline-flex;align-items:center;gap:.5rem;
+  transition:all .25s;flex-shrink:0;
+}
+.promo-btn:hover{box-shadow:0 0 36px rgba(124,58,237,.8);transform:translateY(-2px) scale(1.04)}
+
+/* ══ FAQ ══ */
+.faq-section{position:relative;z-index:1;max-width:780px;margin:0 auto 6rem;padding:0 1.5rem}
+.faq-list{display:flex;flex-direction:column;gap:.75rem}
+.faq-item{
+  background:rgba(255,255,255,.025);border:1px solid rgba(192,132,252,.1);
+  border-radius:16px;overflow:hidden;transition:border-color .25s,box-shadow .25s;
+}
+.faq-item.open{border-color:rgba(192,132,252,.3);box-shadow:0 0 24px rgba(124,58,237,.1)}
+.faq-q{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:1.1rem 1.4rem;cursor:pointer;gap:1rem;
+  font-size:.92rem;font-weight:700;color:rgba(221,214,254,.85);
+  transition:color .2s;user-select:none;
+}
+.faq-item.open .faq-q{color:var(--accent)}
+.faq-q:hover{color:var(--accent)}
+.faq-icon{
+  width:26px;height:26px;border-radius:50%;flex-shrink:0;
+  background:rgba(192,132,252,.1);border:1px solid rgba(192,132,252,.2);
+  display:flex;align-items:center;justify-content:center;
+  font-size:.75rem;color:rgba(192,132,252,.6);transition:all .3s;
+}
+.faq-item.open .faq-icon{background:rgba(124,58,237,.25);border-color:rgba(192,132,252,.4);color:var(--accent);transform:rotate(45deg)}
+.faq-a{
+  max-height:0;overflow:hidden;transition:max-height .35s ease,padding .25s;
+  font-size:.83rem;color:rgba(196,181,253,.55);line-height:1.7;font-weight:300;
+  padding:0 1.4rem;
+}
+.faq-item.open .faq-a{max-height:200px;padding-bottom:1.2rem}
+
+/* ══ BACK TO TOP ══ */
+.back-top{
+  position:fixed;bottom:2rem;left:2rem;z-index:150;
+  width:44px;height:44px;border-radius:12px;border:none;
+  background:rgba(124,58,237,.2);backdrop-filter:blur(12px);
+  border:1px solid rgba(192,132,252,.25);
+  color:rgba(192,132,252,.7);cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+  transition:all .25s;opacity:0;pointer-events:none;
+  box-shadow:0 0 16px rgba(124,58,237,.2);
+}
+.back-top.show{opacity:1;pointer-events:all}
+.back-top:hover{background:rgba(124,58,237,.35);color:var(--accent);transform:translateY(-3px);box-shadow:0 0 28px rgba(124,58,237,.4)}
+
+/* ══ UTILS ══ */
+.card.hidden{display:none}
+@keyframes fade-up{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:translateY(0)}}
+
+/* ══ MOBILE ══ */
+@media(max-width:700px){
+  nav a:not(.contact-btn){display:none}
+  .hero h1{font-size:2.2rem}
+  .hero-stats{max-width:100%}
+  .stat{padding:.85rem 1rem}
+  .stat-num{font-size:1.2rem}
+  .how-steps{grid-template-columns:1fr 1fr}
+  .how-step{margin:.35rem}
+  .services-grid{grid-template-columns:1fr 1fr;gap:.9rem;padding:0 .9rem 3rem}
+  .card-body{padding:.75rem .9rem .95rem}
+  .card-title{font-size:.84rem}
+  .card-desc{display:none}
+  .card-ribbon{font-size:.9rem}
+  .order-btn,.rx-order-btn{font-size:.77rem;padding:.42rem .7rem}
+  .wl-title{font-size:2.1rem;letter-spacing:3px}
+  .wl-ring-wrap{width:105px;height:105px}
+  .game-tab{padding:.55rem 1rem;font-size:.8rem}
+  .game-tab img{width:22px;height:22px}
+  .float-contact{bottom:1.2rem;right:1rem}
+  .float-btn{padding:.55rem .9rem;font-size:.75rem}
+  .testimonials-grid{grid-template-columns:1fr}
+  .trust-row{gap:.65rem}
+  .trust-badge{padding:.55rem .9rem;font-size:.75rem}
+  .faq-section{padding:0 .9rem}
+  .promo-banner{padding:0 .9rem}
+  .promo-inner{padding:1.2rem;flex-direction:column}
+  .promo-btn{width:100%;justify-content:center}
+  .back-top{bottom:1.2rem;left:1rem;width:38px;height:38px}
+}
+</style>
+</head>
+<body>
+
+<!-- ══ BACK TO TOP ══ -->
+<button class="back-top" id="backTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 15l-6-6-6 6"/></svg>
+</button>
+
+<!-- ══ FLOATING CONTACT ══ -->
+<div class="float-contact" id="main-page-float" style="display:none">
+  <a href="https://www.facebook.com/profile.php?id=100069434372866" target="_blank" class="float-btn float-btn-fb">
+    <div class="float-online"></div>
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+    Facebook
+  </a>
+  <a href="https://discord.gg/QFZXkWgMy5" target="_blank" class="float-btn float-btn-dc">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057.1 18.08.112 18.1.127 18.11a19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028 14.09 14.09 0 0 0 1.226-1.994.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/></svg>
+    Discord
+  </a>
+</div>
+
+<!-- ══ WELCOME ══ -->
+<div id="welcome" onclick="enterSite()">
+  <canvas id="welcome-canvas"></canvas>
+  <div class="welcome-inner">
+    <div class="wl-ring-wrap">
+      <img class="wl-logo-img" src="https://i.postimg.cc/52rtN6yh/Screenshot-2026-04-17-000247.png" alt="BOBO STORE">
+    </div>
+    <div class="wl-title"><span class="g">BOBO</span><span class="a">STORE</span></div>
+    <div class="wl-sub">ROBLOX FARMING SERVICE</div>
+    <div class="wl-tagline">บริการรับฟาร์มมืออาชีพ · ปลอดภัย · การันตีทุกงาน</div>
+    <div class="wl-exp">ประสบการณ์รับฟาร์มมาแล้ว <strong>มากกว่า 4 ปี</strong></div>
+    <div class="wl-badges">
+      <span class="wl-badge b-gold">🏆 4+ ปี</span>
+      <span class="wl-badge b-green">✅ ID-PASS</span>
+      <span class="wl-badge b-blue">⚡ 24hr</span>
+      <span class="wl-badge b-gold">🔒 100% ปลอดภัย</span>
+      <span class="wl-badge b-orange">🎮 2 แมพ</span>
+    </div>
+    <div class="wl-enter-wrap">
+      <button class="wl-enter" onclick="enterSite(event)">
+        <div class="wl-enter-btn">
+          <span>เข้าสู่ร้านค้า</span>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </div>
+        <div class="wl-enter-hint">TAP ANYWHERE TO ENTER</div>
+      </button>
+    </div>
+  </div>
+  <div class="wl-click-hint">— แตะที่ใดก็ได้เพื่อเข้า —</div>
+</div>
+
+<!-- ══ MAIN PAGE ══ -->
+<div id="main-page">
+  <canvas id="bg-canvas"></canvas>
+  <canvas id="particles"></canvas>
+
+  <header>
+    <a href="#top" class="logo">
+      <img class="logo-img" src="https://i.postimg.cc/52rtN6yh/Screenshot-2026-04-17-000247.png" alt="BOBO STORE">
+      <span class="logo-text">BOBO<span>STORE</span></span>
+    </a>
+    <nav>
+      <a href="#services">บริการ</a>
+      <a href="#reviews">รีวิว</a>
+      <a href="#faq">FAQ</a>
+      <a href="#how">วิธีสั่ง</a>
+      <a href="#contact" class="contact-btn">ติดต่อร้าน</a>
+    </nav>
+  </header>
+
+  <section class="hero" id="top">
+    <div class="hero-badge">BOBOSTORE OFFICIAL SERVICE</div>
+    <h1><span style="font-family:'Kanit',sans-serif;font-size:.7em;display:block;margin-bottom:.1em;opacity:.85">บริการฟาร์ม</span><span class="highlight">ROBLOX</span></h1>
+    <p class="hero-sub">Anime Vanguards &nbsp;·&nbsp; Anime Rangers X &nbsp;·&nbsp; ปลอดภัย · การันตีทุกงาน</p>
+    <div class="exp-badge">
+      <span class="exp-badge-icon">🏆</span>
+      <span class="exp-badge-text">ประวัติรับฟาร์มมาแล้ว <span>มากกว่า 4 ปี</span> &nbsp;·&nbsp; ลูกค้าไว้วางใจตลอด</span>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><span class="stat-num">4+</span><span class="stat-label">ปีประสบการณ์</span></div>
+      <div class="stat"><span class="stat-num">100%</span><span class="stat-label">ปลอดภัย</span></div>
+      <div class="stat"><span class="stat-num">24hr</span><span class="stat-label">พร้อมให้บริการ</span></div>
+      <div class="stat"><span class="stat-num">2</span><span class="stat-label">แมพ</span></div>
+    </div>
+    <div class="scroll-cue"><span></span></div>
+  </section>
+
+  <!-- ══ TRUST BADGES ══ -->
+  <div class="trust-row">
+    <div class="trust-badge"><span class="trust-badge-icon">🔒</span> ฟาร์มแบบ ID-PASS ปลอดภัย 100%</div>
+    <div class="trust-badge"><span class="trust-badge-icon">⚡</span> งานไว การันตีภายใน 1 วัน</div>
+    <div class="trust-badge"><span class="trust-badge-icon">👥</span> ทีมงานดูแลตลอด 24 ชม.</div>
+    <div class="trust-badge"><span class="trust-badge-icon">💬</span> มีดิสคอร์ดติดตามงานได้</div>
+    <div class="trust-badge"><span class="trust-badge-icon">🔄</span> รับรีวิวทุกออเดอร์</div>
+  </div>
+
+  <!-- GAME SWITCHER -->
+  <div class="game-switcher" id="services">
+    <div class="game-tabs">
+      <button class="game-tab active-av" id="tab-av" onclick="switchGame('av')">
+        <img src="https://i.postimg.cc/B67YY6xX/av-logo.webp" alt="AV">
+        Anime Vanguards
+      </button>
+      <div class="game-tab-sep"></div>
+      <button class="game-tab" id="tab-rx" onclick="switchGame('rx')">
+        <img src="https://i.postimg.cc/B6n7BD1T/ARX-logo.webp" alt="RX">
+        Anime Rangers X
+      </button>
+    </div>
+  </div>
+
+  <!-- ANIME VANGUARDS -->
+  <div class="game-section active" id="section-av">
+    <div class="filter-bar">
+      <button class="filter-btn active" onclick="filterCards('all',this,'av')">ทั้งหมด</button>
+      <button class="filter-btn" onclick="filterCards('guarantee',this,'av')">🔴 การันตีตัวละคร</button>
+      <button class="filter-btn" onclick="filterCards('farm',this,'av')">❄️ ฟาร์ม Winter</button>
+      <button class="filter-btn" onclick="filterCards('dungeon',this,'av')">🏯 ดันเจี้ยน/ไต่หอ</button>
+      <button class="filter-btn" onclick="filterCards('quest',this,'av')">📋 เควส/Index</button>
+    </div>
+    <div class="notice-banner">
+      <div class="notice-inner">
+        <span class="notice-icon">⚡</span>
+        <span>ฟาร์มแบบ <strong>ID-PASS</strong> ทุกงาน · ทีมงานดูแลตลอด · มีดิสคอร์ดให้ติดตามงาน · ติดต่อทาง <strong>Facebook</strong> หรือ <strong>Discord</strong></span>
+      </div>
+    </div>
+    <div class="services-grid" id="grid-av">
+      <div class="card" data-cat="guarantee" onclick="openModal(this)">
+        <div class="card-image-wrap"><img class="card-image" src="https://i.postimg.cc/0jzfkN8w/shanks-Copy.png" alt="Warlord"><div class="card-ribbon price-red">99<span class="price-unit">บ.</span></div></div>
+        <div class="card-body"><span class="card-category cat-guarantee">🔴 การันตี</span><div class="card-title">การันตี Warlord (Of the Sea)</div><div class="card-desc">การันตีได้ภายใน 1 วัน ฟาร์มแบบ ID-PASS ปลอดภัย 100%</div><div class="card-tags"><span class="tag">ID-PASS</span><span class="tag">1 วัน</span></div><div class="card-footer"><button class="order-btn">สั่งเลย →</button></div></div>
+        <span class="modal-data" style="display:none" data-title="การันตี Warlord (Of the Sea)" data-desc="การันตีได้ตัวละคร Warlord (Of the Sea) ภายใน 1 วัน ฟาร์มแบบ ID-PASS ปลอดภัย 100% ทางร้านมีรหัสแบก" data-price="99" data-color="price-red"></span>
+      </div>
+      <div class="card" data-cat="farm" onclick="openModal(this)">
+        <div class="card-image-wrap"><img class="card-image" src="https://i.postimg.cc/4yWrMyWZ/Both-Icequeen-card.png" alt="Ice Queen"><div class="card-ribbon price-blue">49<span class="price-unit">บ.</span></div></div>
+        <div class="card-body"><span class="card-category cat-farm">🔵 ฟาร์มแพคคู่</span><div class="card-title">ฟาร์มแบบแพคคู่ ลูเคียพร้อมการ์ด</div><div class="card-desc">การันตีได้ภายใน 1 วัน ฟาร์มตลอด 24hr แถม!! อย่างละ 200 อัน</div><div class="card-tags"><span class="tag">24hr</span><span class="tag">แถมของ</span></div><div class="card-footer"><button class="order-btn">สั่งเลย →</button></div></div>
+        <span class="modal-data" style="display:none" data-title="ฟาร์มแบบแพคคู่ ลูเคียพร้อมการ์ด" data-desc="บริการฟาร์มแบบแพคคู่ ลูเคียพร้อมการ์ด การันตีได้ภายใน 1 วัน ฟาร์มตลอด 24hr แถม!! อย่างละ 200 อัน" data-price="49" data-color="price-blue"></span>
+      </div>
+      <div class="card" data-cat="farm" onclick="openModal(this)">
+        <div class="card-image-wrap"><img class="card-image" src="https://i.postimg.cc/63QXjGNf/x2-winer.png" alt="Winter 5M"><div class="card-ribbon price-blue">49<span class="price-unit">บ./วัน</span></div></div>
+        <div class="card-body"><span class="card-category cat-farm">❄️ ฟาร์มรายวัน</span><div class="card-title">ฟาร์มรายวัน Winter Event (5M++)</div><div class="card-desc">ได้กล่องวันละ 5M++ ฟาร์มแบบลง Winter Regular มีดิสคอร์ดให้ดูงานตลอดเวลา</div><div class="card-tags"><span class="tag">5M+/วัน</span><span class="tag">มีดิสคอร์ด</span></div><div class="card-footer"><button class="order-btn">สั่งเลย →</button></div></div>
+        <span class="modal-data" style="display:none" data-title="ฟาร์มรายวัน Winter Event (5M++)" data-desc="ได้กล่องวันละ 5M++ ฟาร์มแบบลง Winter Regular มีดิสคอร์ดให้ดูงานตลอดเวลา" data-price="49" data-color="price-blue"></span>
+      </div>
+      <div class="card" data-cat="dungeon" onclick="openModal(this)">
+        <div class="card-image-wrap"><img class="card-image" src="https://i.postimg.cc/tRDQ7v9b/New-Dungeon.png" alt="Update 11.5"><div class="card-ribbon price-gold">29<span class="price-unit">บ.+</span></div></div>
+        <div class="card-body"><span class="card-category cat-dungeon">🏯 อัพเดท 11.5</span><div class="card-title">บริการฟาร์มอัพเดท 11.5</div><div class="card-desc">Fused Spirit Orb · Spirit Mask · Spirit Javelin · การันตีตัวละคร · แลกสุ่ม</div><div class="card-tags"><span class="tag">Spirit Orb</span><span class="tag">Spirit Mask</span><span class="tag">Javelin</span></div><div class="card-footer"><button class="order-btn">สั่งเลย →</button></div></div>
+        <span class="modal-data" style="display:none" data-title="บริการฟาร์มอัพเดท 11.5" data-desc="Fused Spirit Orb อันละ 29บ. · Spirit Mask อันละ 49บ. · Spirit Javelin อันละ 29บ. · แลกสุ่ม 49บ./100อัน · การันตีตัวละคร Fused Spirit Orb ตัวละ 49บ. · Deceiver ตัวละ 29บ." data-price="29" data-color="price-gold"></span>
+      </div>
+      <div class="card" data-cat="quest" onclick="openModal(this)">
+        <div class="card-image-wrap"><img class="card-image" src="https://i.postimg.cc/bv5CVMP2/INDEX.png" alt="INDEX"><div class="card-ribbon price-green">39<span class="price-unit">บ.</span></div></div>
+        <div class="card-body"><span class="card-category cat-quest">📋 INDEX</span><div class="card-title">รับปลด INDEX ทุกแมพ</div><div class="card-desc">ได้รับ 280 REROLL ระยะเวลา ~1 ชม. ไม่จำกัดเวล ไม่ต้องมีตัวโหดก็จ้างได้</div><div class="card-tags"><span class="tag">280 Reroll</span><span class="tag">~1 ชม.</span><span class="tag">ไม่ต้องมีตัวโหด</span></div><div class="card-footer"><button class="order-btn">สั่งเลย →</button></div></div>
+        <span class="modal-data" style="display:none" data-title="รับปลด INDEX ทุกแมพ" data-desc="ปลด INDEX ทุกแมพใน Anime Vanguards ได้รับ 280 REROLL ระยะเวลาทำประมาณ 1 ชม. ไม่จำกัดเวล ไม่จำเป็นต้องมีตัวโหดก็จ้างได้" data-price="39" data-color="price-green"></span>
+      </div>
+      <div class="card" data-cat="dungeon" onclick="openModal(this)">
+        <div class="card-image-wrap"><img class="card-image" src="https://i.postimg.cc/nVTbMSnZ/hx-11-5.png" alt="Tower"><div class="card-ribbon price-red">99<span class="price-unit">บ.</span></div></div>
+        <div class="card-body"><span class="card-category cat-dungeon">🏯 หอคอย</span><div class="card-title">บริการไต่หอคอย Floor 1–50</div><div class="card-desc">Teacher (Final Stand) มีโอกาสออก Shiny แยกชั้นละ 2บ. ตัวละครต้องลงไหวเวล 30+ ได้ Reroll</div><div class="card-tags"><span class="tag">Shiny</span><span class="tag">Reroll</span><span class="tag">Lv.30+</span></div><div class="card-footer"><button class="order-btn">สั่งเลย →</button></div></div>
+        <span class="modal-data" style="display:none" data-title="บริการไต่หอคอย Floor 1–50 Teacher (Final Stand)" data-desc="ไต่หอคอย Floor 1-50 มีโอกาสออก Shiny แยกชั้นละ 2บ. ตัวละครต้องลงไหวเวลเกิน 30+ ได้ Reroll แน่นๆ" data-price="99" data-color="price-red"></span>
+      </div>
+      <div class="card" data-cat="quest" onclick="openModal(this)">
+        <div class="card-image-wrap"><img class="card-image" src="https://i.postimg.cc/xTCrmGdJ/Ichigo-Vanguard.png" alt="Ichigo"><div class="card-ribbon price-accent">199<span class="price-unit">บ.</span></div></div>
+        <div class="card-body"><span class="card-category cat-evolve">⭐ อีโวอิจิโกะ</span><div class="card-title">บริการอีโวอิจิโกะ (ทุกเควช)</div><div class="card-desc">เหมาทำทุกเควชราคา 199บ. ระบบ ID-PASS งานฟาร์มมือปลอดภัย 100% งานไว</div><div class="card-tags"><span class="tag">ID-PASS</span><span class="tag">ทุกเควช</span><span class="tag">งานไว</span></div><div class="card-footer"><button class="order-btn">สั่งเลย →</button></div></div>
+        <span class="modal-data" style="display:none" data-title="บริการอีโวอิจิโกะ (ทุกเควช)" data-desc="เหมาทำทุกเควช เควช 1-5 ครบ ราคา 199บ. ระบบ ID-PASS งานฟาร์มมือปลอดภัย 100% งานไว 100%" data-price="199" data-color="price-accent"></span>
+      </div>
+      <div class="card" data-cat="quest" onclick="openModal(this)">
+        <div class="card-image-wrap"><img class="card-image" src="https://i.postimg.cc/ZKRkNPqW/brook.jpg" alt="Brook"><div class="card-ribbon price-green">29<span class="price-unit">บ.</span></div></div>
+        <div class="card-body"><span class="card-category cat-quest">🎸 Quest กีต้า</span><div class="card-title">รับกด Quest กีต้า เหมากดทุกเพลง</div><div class="card-desc">ได้ 255 เหรียญ ระยะเวลาประมาณ 1 hr ครบ 12/12 เพลง</div><div class="card-tags"><span class="tag">255 เหรียญ</span><span class="tag">~1 ชม.</span><span class="tag">12/12</span></div><div class="card-footer"><button class="order-btn">สั่งเลย →</button></div></div>
+        <span class="modal-data" style="display:none" data-title="รับกด Quest กีต้า เหมากดทุกเพลง" data-desc="บริการกด Quest Skele King's Jam Session ครบทุกเพลง 12/12 ได้ 255 Event Coin ระยะเวลาประมาณ 1 ชม." data-price="29" data-color="price-green"></span>
+      </div>
+      <div class="card" data-cat="guarantee" onclick="openModal(this)">
+        <div class="card-image-wrap"><img class="card-image" src="https://i.postimg.cc/VL6yt9NB/makima.png" alt="Demon Leader"><div class="card-ribbon price-red">49<span class="price-unit">บ./ตัว</span></div></div>
+        <div class="card-body"><span class="card-category cat-guarantee">🔴 การันตี</span><div class="card-title">การันตีตัวละคร Demon Leader</div><div class="card-desc">ฟาร์มแบบ ID-PASS ทางร้านมีรหัสแบก ปลอดภัย 100%</div><div class="card-tags"><span class="tag">ID-PASS</span><span class="tag">มีรหัสแบก</span></div><div class="card-footer"><button class="order-btn">สั่งเลย →</button></div></div>
+        <span class="modal-data" style="display:none" data-title="การันตีตัวละคร Demon Leader" data-desc="บริการรับการันตีตัวละคร Demon Leader ราคาตัวละ 49บ. ฟาร์มแบบ ID-PASS ทางร้านมีรหัสแบก" data-price="49" data-color="price-red"></span>
+      </div>
+      <div class="card" data-cat="guarantee" onclick="openModal(this)">
+        <div class="card-image-wrap"><img class="card-image" src="https://i.postimg.cc/Kv0tw6Lc/Agony.png" alt="Agony Shinobi"><div class="card-ribbon price-red">49<span class="price-unit">บ./ตัว</span></div></div>
+        <div class="card-body"><span class="card-category cat-guarantee">🔴 การันตี</span><div class="card-title">การันตีตัวละคร Agony Shinobi</div><div class="card-desc">ฟาร์มแบบ ID-PASS ทางร้านมีรหัสแบก ปลอดภัย 100%</div><div class="card-tags"><span class="tag">ID-PASS</span><span class="tag">มีรหัสแบก</span></div><div class="card-footer"><button class="order-btn">สั่งเลย →</button></div></div>
+        <span class="modal-data" style="display:none" data-title="การันตีตัวละคร Agony Shinobi" data-desc="บริการรับการันตีตัวละคร Agony Shinobi ราคาตัวละ 49บ. ฟาร์มแบบ ID-PASS ทางร้านมีรหัสแบก" data-price="49" data-color="price-red"></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ANIME RANGERS X -->
+  <div class="game-section" id="section-rx">
+    <div class="filter-bar" id="filter-rx">
+      <button class="filter-btn active" onclick="filterCards('all',this,'rx')">ทั้งหมด</button>
+      <button class="filter-btn" onclick="filterCards('rx-guarantee',this,'rx')">🔴 การันตีตัวละคร</button>
+      <button class="filter-btn" onclick="filterCards('rx-farm',this,'rx')">🟡 ฟาร์มเหรียญ</button>
+      <button class="filter-btn" onclick="filterCards('rx-quest',this,'rx')">📋 เควส/งาน</button>
+    </div>
+    <div class="notice-banner">
+      <div class="notice-inner rx">
+        <span class="notice-icon">🔥</span>
+        <span>ฟาร์มแบบ <strong>ID-PASS</strong> ทุกงาน · รับฟาร์ม Anime Rangers X · ติดต่อทาง <strong>Facebook</strong> หรือ <strong>Discord</strong></span>
+      </div>
+    </div>
+    <div class="services-grid" id="grid-rx">
+      <div class="card rx-card" data-cat="rx-guarantee" onclick="openModal(this)">
+        <div class="card-image-wrap">
+          <img class="card-image" src="https://i.postimg.cc/Cx0MQP7k/Shinra.png" alt="Shinra">
+          <div class="card-ribbon price-orange">129<span class="price-unit">บ.</span></div>
+        </div>
+        <div class="card-body">
+          <span class="card-category cat-rx-guarantee">🔴 การันตี RX</span>
+          <div class="card-title">การันตี SHINRA – ชินระ</div>
+          <div class="card-desc">ฟาร์มแบบ ID-PASS ทางร้านยืนให้ฟรี ได้รับเหรียญสุ่ม 17,500,000</div>
+          <div class="card-tags"><span class="tag">ID-PASS</span><span class="tag">ยืนให้ฟรี</span><span class="tag">17.5M เหรียญ</span></div>
+          <div class="card-footer"><button class="order-btn rx-order-btn">สั่งเลย →</button></div>
+        </div>
+        <span class="modal-data" style="display:none" data-title="การันตี SHINRA – ชินระ (Anime Rangers X)" data-desc="บริการรับการันตีตัวละคร Shinra ชินระ ราคา 129บ. ฟาร์มแบบ ID-PASS ทางร้านยืนให้ฟรี ได้รับเหรียญสุ่ม 17,500,000 เหรียญ" data-price="129" data-color="price-orange"></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ TESTIMONIALS ══ -->
+  <section class="testimonials" id="reviews">
+    <div class="testimonials-title">เสียงจากลูกค้า</div>
+    <div class="testimonials-sub">★ รีวิวจากลูกค้าจริง · ไว้วางใจมากกว่า 4 ปี</div>
+    <div class="testimonials-grid">
+
+      <div class="review-card">
+        <div class="review-quote">"</div>
+        <div class="review-stars">★★★★★</div>
+        <div class="review-text">ร้านนี้ดีมากครับ สั่งแล้วได้เลย ไม่ทิ้งงาน ติดต่อง่าย ราคาโอเคมาก ใช้บริการมาหลายปีแล้ว</div>
+        <div class="review-author">
+          <div class="review-avatar">P</div>
+          <div>
+            <div class="review-name">PeachXO</div>
+            <div class="review-game">Anime Vanguards · การันตีตัวละคร</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="review-card">
+        <div class="review-quote">"</div>
+        <div class="review-stars">★★★★★</div>
+        <div class="review-text">จ้างฟาร์ม INDEX ได้เร็วมาก ภายใน 1 ชม. เสร็จเลย มีดิสคอร์ดให้ดูงานตลอด ไม่ต้องกังวลเลย</div>
+        <div class="review-author">
+          <div class="review-avatar" style="background:linear-gradient(135deg,#0ea5e9,#22d3ee)">K</div>
+          <div>
+            <div class="review-name">KunDev99</div>
+            <div class="review-game">Anime Vanguards · INDEX</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="review-card">
+        <div class="review-quote">"</div>
+        <div class="review-stars">★★★★★</div>
+        <div class="review-text">ร้านน่าเชื่อถือมาก ฟาร์มแบบ ID-PASS ปลอดภัย 100% เจ้าของร้านตอบไวมาก แนะนำเลยครับ</div>
+        <div class="review-author">
+          <div class="review-avatar" style="background:linear-gradient(135deg,#f43f5e,#fb923c)">M</div>
+          <div>
+            <div class="review-name">MindBender</div>
+            <div class="review-game">Anime Rangers X · Shinra</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="review-card">
+        <div class="review-quote">"</div>
+        <div class="review-stars">★★★★★</div>
+        <div class="review-text">ใช้บริการฟาร์ม Winter Event มาหลายรอบแล้ว ได้ของเยอะมาก คุ้มมากๆ จะกลับมาใช้อีกแน่นอน</div>
+        <div class="review-author">
+          <div class="review-avatar" style="background:linear-gradient(135deg,#4ade80,#22d3ee)">N</div>
+          <div>
+            <div class="review-name">NamTarn_S</div>
+            <div class="review-game">Anime Vanguards · Winter Farm</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="review-card">
+        <div class="review-quote">"</div>
+        <div class="review-stars">★★★★★</div>
+        <div class="review-text">สั่งอีโวอิจิโกะ ได้ครบทุกเควช เร็วมากๆ ทีมงานมืออาชีพจริงๆ ไม่มีปัญหาเลยแม้แต่ครั้งเดียว</div>
+        <div class="review-author">
+          <div class="review-avatar" style="background:linear-gradient(135deg,#a855f7,#c084fc)">T</div>
+          <div>
+            <div class="review-name">TonklaZ</div>
+            <div class="review-game">Anime Vanguards · อีโวอิจิโกะ</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="review-card">
+        <div class="review-quote">"</div>
+        <div class="review-stars">★★★★★</div>
+        <div class="review-text">ไว้วางใจร้านนี้มาตลอด ราคาสมเหตุสมผล งานออกมาดี ทีมงานดูแลดีมาก ขอบคุณมากครับ BOBO STORE</div>
+        <div class="review-author">
+          <div class="review-avatar" style="background:linear-gradient(135deg,#fbbf24,#f97316)">R</div>
+          <div>
+            <div class="review-name">RubyFarm_TH</div>
+            <div class="review-game">Anime Vanguards · หลายบริการ</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ══ PROMO BANNER ══ -->
+  <div class="promo-banner">
+    <div class="promo-inner">
+      <div class="promo-left">
+        <div class="promo-emoji">🎁</div>
+        <div>
+          <div class="promo-tag">โปรพิเศษ</div>
+          <div class="promo-title">สั่ง <span>2 บริการขึ้นไป</span> ลด 10%</div>
+          <div class="promo-desc">ใช้ได้ทั้ง Anime Vanguards และ Anime Rangers X · ติดต่อแจ้งแอดมิน</div>
+        </div>
+      </div>
+      <a href="https://www.facebook.com/profile.php?id=100069434372866" target="_blank" class="promo-btn">
+        สอบถามโปร
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+    </div>
+  </div>
+
+  <!-- HOW -->
+  <section class="how-section" id="how">
+    <h2 class="section-title">วิธีสั่งบริการ</h2>
+    <div class="how-steps">
+      <div class="how-step"><div class="how-step-num">1</div><div class="how-step-title">เลือกเกม & บริการ</div><div class="how-step-desc">เลือกเกมที่ต้องการ จากนั้นเลือกบริการแล้วกด "สั่งเลย"</div></div>
+      <div class="how-step"><div class="how-step-num">2</div><div class="how-step-title">ติดต่อร้าน</div><div class="how-step-desc">ทาง Facebook หรือ Discord ทีมงานรับเรื่องทันที</div></div>
+      <div class="how-step"><div class="how-step-num">3</div><div class="how-step-title">ชำระเงิน</div><div class="how-step-desc">โอนเงินตามราคาที่ตกลงกัน</div></div>
+      <div class="how-step"><div class="how-step-num">4</div><div class="how-step-title">รับบริการ</div><div class="how-step-desc">ส่ง ID-PASS ให้ทีมงาน รอรับผล</div></div>
+    </div>
+  </section>
+
+  <!-- ══ FAQ ══ -->
+  <section class="faq-section" id="faq">
+    <h2 class="section-title">คำถามที่พบบ่อย</h2>
+    <div class="faq-list">
+
+      <div class="faq-item" onclick="toggleFaq(this)">
+        <div class="faq-q">
+          <span>ฟาร์มแบบ ID-PASS ปลอดภัยไหม?</span>
+          <div class="faq-icon">+</div>
+        </div>
+        <div class="faq-a">ปลอดภัย 100% ครับ ทางร้านใช้ระบบ ID-PASS มาตลอด ไม่มีการขอข้อมูลบัตรเครดิตหรือข้อมูลส่วนตัวอื่นๆ นอกจาก ID และ Password ของเกมเท่านั้น และทางร้านมีรหัสแบกไว้ให้อยู่แล้วครับ</div>
+      </div>
+
+      <div class="faq-item" onclick="toggleFaq(this)">
+        <div class="faq-q">
+          <span>ใช้เวลาฟาร์มนานแค่ไหน?</span>
+          <div class="faq-icon">+</div>
+        </div>
+        <div class="faq-a">ขึ้นอยู่กับบริการครับ งานส่วนใหญ่เสร็จภายใน 1 วัน บางงานเช่น INDEX ใช้เวลาประมาณ 1 ชั่วโมง สามารถดูรายละเอียดได้ที่การ์ดบริการแต่ละอัน และมีดิสคอร์ดให้ติดตามความคืบหน้าตลอดเวลาครับ</div>
+      </div>
+
+      <div class="faq-item" onclick="toggleFaq(this)">
+        <div class="faq-q">
+          <span>ชำระเงินด้วยวิธีไหนได้บ้าง?</span>
+          <div class="faq-icon">+</div>
+        </div>
+        <div class="faq-a">รับโอนผ่านธนาคาร, PromptPay, TrueMoney Wallet ครับ สอบถามรายละเอียดเพิ่มเติมได้ทาง Facebook หรือ Discord ทีมงานรับเรื่องได้เลยครับ</div>
+      </div>
+
+      <div class="faq-item" onclick="toggleFaq(this)">
+        <div class="faq-q">
+          <span>ถ้างานไม่เสร็จตามที่บอกไว้จะทำยังไง?</span>
+          <div class="faq-icon">+</div>
+        </div>
+        <div class="faq-a">ทางร้านการันตีทุกงานครับ ถ้างานไม่เสร็จตามที่ตกลง ทางร้านจะคืนเงินหรือดำเนินการให้ใหม่ฟรี มีดิสคอร์ดให้ติดตามงานตลอด 24 ชั่วโมงครับ</div>
+      </div>
+
+      <div class="faq-item" onclick="toggleFaq(this)">
+        <div class="faq-q">
+          <span>ต้องมีตัวละครแรงแค่ไหนถึงจะจ้างได้?</span>
+          <div class="faq-icon">+</div>
+        </div>
+        <div class="faq-a">งานส่วนใหญ่ทางร้านใช้ระบบ ID-PASS ครับ แปลว่าทีมงานเข้าไปฟาร์มให้เอง ไม่จำเป็นต้องมีตัวละครแรง ยกเว้นบางบริการที่ระบุไว้เช่น หอคอย ที่ต้องการตัวละครผ่านเวล 30+</div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="contact-section" id="contact">
+    <h2 class="section-title">ติดต่อร้าน</h2>
+    <p>ส่งข้อความมาได้เลย ทีมงานรับเรื่องตลอด 24 ชม.</p>
+    <div class="contact-buttons">
+      <a href="https://www.facebook.com/profile.php?id=100069434372866" target="_blank" class="contact-pill contact-pill-fb">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+        Facebook
+      </a>
+      <a href="https://discord.gg/QFZXkWgMy5" target="_blank" class="contact-pill contact-pill-discord">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057.1 18.08.112 18.1.127 18.11a19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028 14.09 14.09 0 0 0 1.226-1.994.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/></svg>
+        Discord
+      </a>
+    </div>
+  </section>
+
+  <!-- MODAL -->
+  <div class="modal-overlay" id="modal" onclick="closeOnBg(event)">
+    <div class="modal">
+      <div class="modal-img-wrap"><img id="modalImg" src="" alt=""></div>
+      <div class="modal-body">
+        <div class="modal-title" id="modalTitle"></div>
+        <div class="modal-desc" id="modalDesc"></div>
+        <div class="modal-price-row">
+          <div class="modal-price" id="modalPrice"></div>
+          <span style="font-size:.85rem;color:rgba(167,139,250,.5)">บาท</span>
+        </div>
+        <div class="modal-actions">
+          <a href="https://www.facebook.com/profile.php?id=100069434372866" target="_blank" class="btn-contact btn-fb">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+            Facebook
+          </a>
+          <a href="https://discord.gg/QFZXkWgMy5" target="_blank" class="btn-contact btn-discord">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057.1 18.08.112 18.1.127 18.11a19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028 14.09 14.09 0 0 0 1.226-1.994.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/></svg>
+            Discord
+          </a>
+          <button class="btn-close" onclick="closeModal()">ปิด</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="footer-logo">BOBOSTORE</div>
+    <div style="margin-top:.4rem">รับฟาร์ม Anime Vanguards &amp; Anime Rangers X &nbsp;·&nbsp; ประสบการณ์มากกว่า 4 ปี &nbsp;·&nbsp; ปลอดภัย · น่าเชื่อถือ</div>
+  </footer>
+</div>
+
+<script>
+/* ══ WELCOME PARTICLES ══ */
+(function(){
+  const c=document.getElementById('welcome-canvas'),x=c.getContext('2d');
+  let W,H,pts=[];
+  function rsz(){W=c.width=innerWidth;H=c.height=innerHeight}
+  rsz();window.addEventListener('resize',rsz);
+  const colors=['rgba(192,132,252,','rgba(124,58,237,','rgba(34,211,238,','rgba(251,191,36,'];
+  for(let i=0;i<70;i++) pts.push({x:Math.random()*9999,y:Math.random()*9999,vx:(Math.random()-.5)*.25,vy:(Math.random()-.5)*.25,r:Math.random()*1.5+.3,col:colors[Math.floor(Math.random()*colors.length)]});
+  (function tick(){
+    x.clearRect(0,0,W,H);
+    pts.forEach(p=>{p.x+=p.vx;p.y+=p.vy;if(p.x<0)p.x=W;if(p.x>W)p.x=0;if(p.y<0)p.y=H;if(p.y>H)p.y=0;x.beginPath();x.arc(p.x,p.y,p.r,0,Math.PI*2);x.fillStyle=p.col+'.6)';x.fill()});
+    for(let i=0;i<pts.length;i++) for(let j=i+1;j<pts.length;j++){const dx=pts[i].x-pts[j].x,dy=pts[i].y-pts[j].y,d=Math.sqrt(dx*dx+dy*dy);if(d<120){x.beginPath();x.moveTo(pts[i].x,pts[i].y);x.lineTo(pts[j].x,pts[j].y);x.strokeStyle=`rgba(124,58,237,${.14*(1-d/120)})`;x.lineWidth=.6;x.stroke()}}
+    requestAnimationFrame(tick);
+  })();
+})();
+
+/* ══ ENTER SITE ══ */
+let entered=false;
+function enterSite(e){
+  if(e)e.stopPropagation();if(entered)return;entered=true;
+  const wl=document.getElementById('welcome'),mp=document.getElementById('main-page');
+  wl.classList.add('leaving');
+  setTimeout(()=>{
+    wl.style.display='none';
+    mp.classList.add('visible');
+    document.getElementById('main-page-float').style.display='flex';
+    initMain();
+  },700);
+}
+document.getElementById('welcome').addEventListener('click',()=>enterSite());
+
+/* ══ MAIN INIT ══ */
+function initMain(){initBgCanvas();initMainParticles()}
+
+/* ══ BG MESH ══ */
+function initBgCanvas(){
+  const c=document.getElementById('bg-canvas'),x=c.getContext('2d');
+  let W,H;
+  function rsz(){W=c.width=innerWidth;H=c.height=innerHeight}
+  rsz();window.addEventListener('resize',rsz);
+  const orbs=[{x:.15,y:.12,r:.45,col:'124,58,237',sp:.0004,a:0},{x:.85,y:.8,r:.4,col:'6,182,212',sp:.0003,a:Math.PI},{x:.5,y:.5,r:.35,col:'244,63,94',sp:.0006,a:Math.PI/2},{x:.2,y:.8,r:.3,col:'251,191,36',sp:.0005,a:Math.PI*1.5}];
+  (function tick(){
+    c.width=W;
+    orbs.forEach(o=>{o.a+=o.sp;const cx=(o.x+Math.cos(o.a)*.08)*W,cy=(o.y+Math.sin(o.a)*.06)*H,rr=o.r*Math.min(W,H),g=x.createRadialGradient(cx,cy,0,cx,cy,rr);g.addColorStop(0,`rgba(${o.col},.18)`);g.addColorStop(1,'transparent');x.beginPath();x.arc(cx,cy,rr,0,Math.PI*2);x.fillStyle=g;x.fill()});
+    requestAnimationFrame(tick);
+  })();
+}
+
+/* ══ MAIN PARTICLES ══ */
+function initMainParticles(){
+  const canvas=document.getElementById('particles'),ctx=canvas.getContext('2d');
+  let W,H,pts=[];
+  function rsz(){W=canvas.width=innerWidth;H=canvas.height=innerHeight}
+  rsz();window.addEventListener('resize',rsz);
+  for(let i=0;i<55;i++) pts.push({x:Math.random()*9999,y:Math.random()*9999,vx:(Math.random()-.5)*.18,vy:(Math.random()-.5)*.18,r:Math.random()*1.4+.3});
+  (function tick(){
+    ctx.clearRect(0,0,W,H);
+    pts.forEach(p=>{p.x+=p.vx;p.y+=p.vy;if(p.x<0)p.x=W;if(p.x>W)p.x=0;if(p.y<0)p.y=H;if(p.y>H)p.y=0;ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fillStyle='rgba(192,132,252,.4)';ctx.fill()});
+    for(let i=0;i<pts.length;i++) for(let j=i+1;j<pts.length;j++){const dx=pts[i].x-pts[j].x,dy=pts[i].y-pts[j].y,d=Math.sqrt(dx*dx+dy*dy);if(d<100){ctx.beginPath();ctx.moveTo(pts[i].x,pts[i].y);ctx.lineTo(pts[j].x,pts[j].y);ctx.strokeStyle=`rgba(124,58,237,${.12*(1-d/100)})`;ctx.lineWidth=.5;ctx.stroke()}}
+    requestAnimationFrame(tick);
+  })();
+}
+
+/* ══ GAME SWITCHER ══ */
+function switchGame(game){
+  const isAV=game==='av';
+  document.getElementById('tab-av').className='game-tab'+(isAV?' active-av':'');
+  document.getElementById('tab-rx').className='game-tab'+(isAV?'':' active-rx');
+  document.getElementById('section-av').classList.toggle('active',isAV);
+  document.getElementById('section-rx').classList.toggle('active',!isAV);
+  const ag=isAV?'#grid-av':'#grid-rx';
+  document.querySelectorAll(ag+' .card').forEach(c=>{c.classList.remove('hidden');c.style.animation='none';void c.offsetWidth;c.style.animation='fade-up .4s both'});
+  const fb=isAV?document.querySelector('#section-av .filter-bar'):document.getElementById('filter-rx');
+  fb.querySelectorAll('.filter-btn').forEach((b,i)=>{b.classList.remove('active','active-rx-btn');if(i===0){b.classList.add('active');if(!isAV)b.classList.add('active-rx-btn')}});
+}
+
+/* ══ FILTER ══ */
+function filterCards(cat,btn,game){
+  const grid=document.getElementById('grid-'+game),isRX=game==='rx';
+  const fb=btn.closest('.filter-bar');
+  fb.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active','active-rx-btn'));
+  btn.classList.add('active');if(isRX)btn.classList.add('active-rx-btn');
+  grid.querySelectorAll('.card').forEach(c=>{
+    const show=cat==='all'||c.dataset.cat===cat;
+    if(show){c.classList.remove('hidden');c.style.animation='none';void c.offsetWidth;c.style.animation='fade-up .4s both'}
+    else c.classList.add('hidden');
+  });
+}
+
+/* ══ MODAL ══ */
+const cmap={'price-red':'var(--red)','price-blue':'var(--blue)','price-gold':'var(--gold)','price-green':'var(--green)','price-accent':'var(--accent)','price-orange':'var(--orange)'};
+function openModal(card){
+  const d=card.querySelector('.modal-data').dataset;
+  document.getElementById('modalImg').src=card.querySelector('.card-image').src;
+  document.getElementById('modalTitle').textContent=d.title;
+  document.getElementById('modalDesc').textContent=d.desc;
+  const p=document.getElementById('modalPrice');
+  p.textContent=d.price;p.style.color=cmap[d.color]||'#fff';
+  document.getElementById('modal').classList.add('open');
+  document.body.style.overflow='hidden';
+}
+function closeModal(){document.getElementById('modal').classList.remove('open');document.body.style.overflow=''}
+function closeOnBg(e){if(e.target===document.getElementById('modal'))closeModal()}
+/* ══ FAQ ══ */
+function toggleFaq(item){
+  const isOpen=item.classList.contains('open');
+  document.querySelectorAll('.faq-item.open').forEach(i=>i.classList.remove('open'));
+  if(!isOpen)item.classList.add('open');
+}
+
+/* ══ BACK TO TOP ══ */
+window.addEventListener('scroll',()=>{
+  const btn=document.getElementById('backTop');
+  if(btn) btn.classList.toggle('show',window.scrollY>400);
+});
+
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
+</script>
+</body>
+</html>
